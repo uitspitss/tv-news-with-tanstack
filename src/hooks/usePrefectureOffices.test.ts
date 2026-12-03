@@ -10,8 +10,10 @@ import { usePrefectureOffices } from "./usePrefectureOffices";
 import type { PrefectureOffice } from "@/lib/geo/prefectureOfficeData";
 
 // グローバルfetchのモック
+// global.fetch に直接代入すると、@types/bun 1.4 以降は typeof fetch の preconnect が
+// 足りないと typecheck で落ちる。stubGlobal は型を問わないのでどちらの版でも通る
 const mockFetch = vi.fn();
-global.fetch = mockFetch;
+vi.stubGlobal("fetch", mockFetch);
 
 // モックデータ
 const mockPrefectureOffices: PrefectureOffice[] = Array.from({ length: 47 }, (_, i) => ({
