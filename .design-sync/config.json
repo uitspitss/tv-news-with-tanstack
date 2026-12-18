@@ -1,0 +1,48 @@
+{
+  "pkg": "tv-news-with-tanstack",
+  "globalName": "BroadcastNoir",
+  "shape": "storybook",
+  "storybookConfigDir": ".storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "node .design-sync/pkg-src/build.mjs",
+  "entry": ".design-sync/.cache/pkg/dist/index.js",
+  "cssEntry": "dist/styles.css",
+  "titleMap": {
+    "map-error-fallback": "MapErrorFallback",
+    "map-loading-indicator": "MapLoadingIndicator",
+    "video-player-panel": "VideoPlayerPanel"
+  },
+  "overrides": {
+    "VideoPlayerPanel": {
+      "cardMode": "single",
+      "primaryStory": "Open",
+      "skip": [
+        "components-video-player-panel--close-button",
+        "components-video-player-panel--escape-closes-player",
+        "components-video-player-panel--closed"
+      ]
+    },
+    "MapLoadingIndicator": {
+      "skip": ["components-map-loading-indicator--css-check"],
+      "cardMode": "single"
+    },
+    "MapErrorFallback": {
+      "cardMode": "single",
+      "primaryStory": "WithRetry"
+    }
+  },
+  "docsMap": {
+    "MapErrorFallback": "../../docs/MapErrorFallback.md",
+    "MapLoadingIndicator": "../../docs/MapLoadingIndicator.md",
+    "VideoPlayerPanel": "../../docs/VideoPlayerPanel.md"
+  },
+  "dtsPropsFor": {
+    "MapLoadingIndicator": "/** props はありません */",
+    "VideoPlayerPanel": "/** props はありません */"
+  },
+  "readmeHeader": ".design-sync/conventions.md",
+  "guidelinesGlob": [],
+  "storyImports": {
+    "shim": ["src/components/map-loading-indicator"]
+  }
+}

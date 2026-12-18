@@ -53,3 +53,11 @@ coverage
 
 *storybook.log
 storybook-static
+
+# Claude Design 同期（/design-sync）の作業ファイル
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/.cache/
+.design-sync/node_modules
+.ds-sync/
+ds-bundle/
