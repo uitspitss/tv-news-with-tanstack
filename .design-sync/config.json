@@ -2,9 +2,9 @@
   "pkg": "tv-news-with-tanstack",
   "globalName": "BroadcastNoir",
   "shape": "storybook",
-  "storybookConfigDir": ".storybook",
+  "storybookConfigDir": ".design-sync/sb-config",
   "storybookStatic": ".design-sync/sb-reference",
-  "buildCmd": "node .design-sync/pkg-src/build.mjs",
+  "buildCmd": "bun .design-sync/pkg-src/build.mjs",
   "entry": ".design-sync/.cache/pkg/dist/index.js",
   "cssEntry": "dist/styles.css",
   "titleMap": {

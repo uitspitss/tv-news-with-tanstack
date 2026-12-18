@@ -2,10 +2,10 @@
 
 ## 準備
 
-- このリポジトリはアプリなので、ライブラリの dist がない。`node .design-sync/pkg-src/build.mjs`（`buildCmd`）が `.design-sync/.cache/pkg` に JS・CSS・型を作り、変換器はそれを読む。
-- `bun.lock` は形式 v2。bun 1.3 系では読めず、`--frozen-lockfile` が「lockfile had changes」で落ちる。bun 1.4 以降で `bun install --frozen-lockfile` する。初回は手元の bun を変えず、`.ds-sync` に `npm i bun` したもの（1.4.5）を使った。
-- 参照用 Storybook は `npx --no-install storybook build -c .design-sync/sb-config -o "$PWD/.design-sync/sb-reference"` で作る。**`-c .storybook` は使わない**: @tanstack/react-start 1.170 のプラグインがエントリをアプリのものに差し替え、成功表示（exit 0）のまま `iframe.html` が出ない。`sb-config` は `.storybook` を読み込み、TanStack 系のプラグインだけ外している。
-- ドライバー: `node .ds-sync/resync.mjs --config .design-sync/config.json --node-modules ./node_modules --entry .design-sync/.cache/pkg/dist/index.js --out ./ds-bundle`（再同期では `--remote .design-sync/.cache/remote-sync.json` を足す）
+- このリポジトリはアプリなので、ライブラリの dist がない。`bun .design-sync/pkg-src/build.mjs`（`buildCmd`）が `.design-sync/.cache/pkg` に JS・CSS・型を作り、変換器はそれを読む。
+- `bun.lock` は形式 v2。bun 1.3 系では読めず、`--frozen-lockfile` が「lockfile had changes」で落ちる。bun 1.4 以降で `bun install --frozen-lockfile` する。手元の bun を変えずに済ませるなら `bunx bun@1.4.5 install --frozen-lockfile`。
+- 参照用 Storybook は `bunx --no-install storybook build -c .design-sync/sb-config -o "$PWD/.design-sync/sb-reference"` で作る。**`-c .storybook` は使わない**: @tanstack/react-start 1.170 のプラグインがエントリをアプリのものに差し替え、成功表示（exit 0）のまま `iframe.html` が出ない。`sb-config` は `.storybook` を読み込み、TanStack 系のプラグインだけ外している。
+- ドライバー（/design-sync 付属のスクリプトで、Node 前提なので `node` で動かす）: `node .ds-sync/resync.mjs --config .design-sync/config.json --node-modules ./node_modules --entry .design-sync/.cache/pkg/dist/index.js --out ./ds-bundle`（再同期では `--remote .design-sync/.cache/remote-sync.json` を足す）
 
 ## 差し替えているもの
 
