@@ -55,3 +55,30 @@ test("閉じるボタンでプレイヤーが閉じ、URL から broadcast が�
   await expect(player).toBeHidden();
   await expect(page).not.toHaveURL(/broadcast=/);
 });
+
+test.describe("タッチ端末", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  // マウスの click とは別経路。ドラッグハンドルが touchstart を preventDefault すると
+  // タップから click が合成されず、マウスのテストだけでは気づけない
+  test("閉じるボタンのタップでプレイヤーが閉じる", async ({ page }) => {
+    await page.goto("/?broadcast=ntv");
+
+    const player = page.getByRole("dialog", { name: `${NTV} の動画プレイヤー` });
+    await expect(player).toBeVisible();
+
+    await page.getByRole("button", { name: "動画プレイヤーを閉じる" }).tap();
+
+    await expect(player).toBeHidden();
+    await expect(page).not.toHaveURL(/broadcast=/);
+  });
+
+  test("YouTube チャンネルへのリンクをタップで開ける", async ({ page, context }) => {
+    await context.route(/youtube\.com/, (route) => route.abort());
+    await page.goto("/?broadcast=ntv");
+
+    const popup = page.waitForEvent("popup");
+    await page.getByRole("link", { name: `${NTV} のYouTubeチャンネルを開く` }).tap();
+    await popup;
+  });
+});
