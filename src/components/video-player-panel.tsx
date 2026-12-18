@@ -111,6 +111,9 @@ export function VideoPlayerPanel() {
         bottomRight: true,
       }}
       dragHandleClassName="drag-handle"
+      // ドラッグ開始時に touchstart が preventDefault され、タップから click が発火しなくなる。
+      // ヘッダー内の操作要素はドラッグの対象から外す必要がある
+      cancel=".drag-handle a, .drag-handle button"
       onDragStart={() => setIsInteracting(true)}
       onDragStop={(_e, d) => {
         setIsInteracting(false);
@@ -133,7 +136,6 @@ export function VideoPlayerPanel() {
             rel="noopener noreferrer"
             aria-label={`${selectedBroadcast.broadcastName} のYouTubeチャンネルを開く`}
             className="youtube-link"
-            onMouseDown={(e) => e.stopPropagation()}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.54 15.51V8.49L15.82 12l-6.28 3.51z" />
@@ -148,7 +150,6 @@ export function VideoPlayerPanel() {
           onClick={closePlayer}
           type="button"
           aria-label="動画プレイヤーを閉じる"
-          onMouseDown={(e) => e.stopPropagation()}
           className="video-player-close"
         >
           <svg
