@@ -1,0 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@300;400;500;600;700;800&display=swap");
+@import "../../src/globals.css";
+
+/*
+ * アプリは body に M PLUS 1 を直接当てていて、--font-sans は Tailwind の既定値のまま。
+ * tokens.css だけを使うデザインでもアプリと同じ書体になるよう、body と同じ並びにする。
+ */
+@theme {
+  --font-sans: "M PLUS 1", "Noto Sans JP", system-ui, sans-serif;
+}
+
+@source "../../src";
+@source "../../.storybook";
+
+/*
+ * Tailwind は使われたクラスしか出力しない。デザイン側ではビルドが走らないので、
+ * globals.css の @theme が定義する語彙と基本のレイアウトだけ先に出力しておく。
+ */
+@source inline("{bg,text,border}-{background,foreground,card,card-foreground,popover,popover-foreground,primary,primary-foreground,secondary,secondary-foreground,muted,muted-foreground,accent,accent-foreground,destructive,border,input,ring}");
+@source inline("rounded-{sm,md,lg,xl,2xl}");
+@source inline("{flex,inline-flex,grid,flex-col,flex-1,flex-wrap,items-start,items-center,justify-center,justify-between,relative,absolute,fixed,inset-0,w-full,h-full,min-w-0,truncate,border}");
+@source inline("{gap,p,px,py,m,mt,mb}-{1,2,3,4,6,8}");
+@source inline("text-{xs,sm,base,lg,xl,2xl}");
+@source inline("font-{medium,semibold,bold}");
