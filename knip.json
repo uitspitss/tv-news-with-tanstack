@@ -3,5 +3,9 @@
   "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts"],
   "ignore": ["src/routeTree.gen.ts", "src/components/ui/**"],
   "ignoreBinaries": ["tsc"],
-  "ignoreDependencies": ["@types/youtube", "babel-plugin-react-compiler"]
+  "ignoreDependencies": [
+    "@types/youtube",
+    "@cloudflare/workers-types",
+    "babel-plugin-react-compiler"
+  ]
 }
